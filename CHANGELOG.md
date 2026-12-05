@@ -1,5 +1,15 @@
 # GT-N8010 / GT-N8013 changelog
 
+## 2026-12-05 — Ex4 boot splash and MediaCodec preview
+
+Build `1796462691`. The shared recovery ZIP lists both GT-N8010 and GT-N8013. Physical testing used GT-N8010.
+
+- Package the compact Ex4 splash, the MediaCodec input-dequeue reply fix, the ext4 repair retry and the ARM VFP hotplug fix.
+- Verified TWRP installation over the existing LOS23.2 build, complete Enforcing boot, WLAN internet validation and the installed splash payload.
+- Prime Video sent Samsung H.264 frames after forward and backward seeking, with an empty crash buffer.
+
+[ROM and SHA-256 checksum](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261205)
+
 ## 2026-11-24 — VFP kernel preview
 
 - Add the upstream ARM VFP hotplug fix to clear the cached hardware owner when a CPU goes offline.
