@@ -36,8 +36,8 @@ The older `lineageos.dependencies` is retained for existing tooling.
 
 **A prepared 2 GiB SYSTEM partition is required before installing this ROM.**
 For the separate partitioning step, see
-[N80xx repartition releases](https://github.com/html6405/n80xx-repartition/releases)
-and its [model-specific device support](https://github.com/html6405/n80xx-repartition#device-support).
+[Exynos4 repartition releases](https://github.com/html6405/exynos4-repartition/releases)
+and its [model-specific device support](https://github.com/html6405/exynos4-repartition#device-support).
 Use only the checked N8010 profile; the project currently marks that profile
 experimental. Do not apply N8000 partition boundaries to N8010. If the device
 already has the required layout, do not repartition it again. Repartitioning
@@ -101,3 +101,5 @@ cycles. GT-N8013, cross-version updates and Minimal-GApps remain untested.
 **Recommended add-on for daily use: [microG with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1).** This is the variant
 validated above. The [microG with the original Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-r7) is experimental and its runtime test
 coverage is limited to GT-N8000.
+
+**Fresh installation with legacy TWRP.** Boot Vanilla fully once after a clean flash or factory reset, then return to TWRP to install one Google-services add-on. Some recovery builds omit the crypto property, so Phonesky r7 checks Android's readable package state before proceeding. An N8010 community test succeeded with this first-boot sequence. The same-session installation workflow and Minimal-GApps on this model still require separate testing.
