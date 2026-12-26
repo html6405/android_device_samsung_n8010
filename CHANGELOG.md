@@ -1,5 +1,14 @@
 # GT-N8010 / GT-N8013 changelog
 
+## 2026-12-25 — Rooted USB debugging and volume feedback
+
+Build `1798240468` · [ROM, SHA-256 and source record](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261225)
+
+- Fix [the adbd authentication crash](https://github.com/html6405/android_device_samsung_n8010/issues/5) and quiesce cancelled short USB bulk OUT transfers in the Samsung kernel.
+- Restore a brief keyboard-style pulse when adjusting volume. Confirmed on the GT-N8010.
+- Use a dedicated Wi-Fi sleep helper when the option is enabled. Set dirty page expiration to 5 seconds.
+- Verified on GT-N8010 with the published ZIP in TWRP. BOOT matched on readback. Android started Enforcing and refused root with the setting off. Root and unroot passed with the setting on and the same boot ID. The installed microG and Play Store add-on retained all 14 checked files. GT-N8013 remains untested.
+
 ## 2026-12-08 — Widevine, PARAM and volume feedback
 
 Build `1796726045`. GT-N8010 physical validation, with GT-N8013 supported by the same OTA metadata.

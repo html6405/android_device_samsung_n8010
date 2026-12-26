@@ -1,9 +1,18 @@
 # Samsung Galaxy Note 10.1 Wi-Fi — GT-N8010 / GT-N8013
 
-[November 24 VFP kernel preview](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261124-vfp-preview) for GT-N8010 / GT-N8013. Install manually using the release instructions.
+[December 25 experimental ROM, checksums and sources](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261225) · [Changelog](CHANGELOG.md)
 
-Shared device configuration for unofficial LineageOS 23.2 / Android 16. N8010 and N8013 use the same `n8010` tree and ROM; no separate N8013 download is required. Physical tests documented here were performed on the available N8010.
-The [2026-11-22 experimental Enforcing release](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261122) has passed package verification, installation and bounded runtime tests documented below. N8000 hardware results do not establish N8010 compatibility.
+Unofficial LineageOS 23.2 / Android 16 for the Galaxy Note 10.1 Wi-Fi. GT-N8010 and GT-N8013 share one ZIP. Only the GT-N8010 was physically tested. GT-N8000 and GT-N8020 require their own builds.
+
+## December 25 update
+
+This build fixes [rooted USB debugging](https://github.com/html6405/android_device_samsung_n8010/issues/5) and restores a short vibration when adjusting volume. To use root from an authorized computer, enable **Rooted debugging** in Developer options, run `adb root`, then use `adb unroot` and turn the option off when finished. The toggle controls ADB independently of KernelSU.
+
+The update from build `1797809899` preserved the existing microG and Play Store system files on the test tablet. Back up your data before flashing. Verify the SHA-256, check the partition layout below, install the matching ZIP in TWRP and reboot into Android.
+
+## Boot logo
+
+After boot, the logo service checks the model and PARAM layout. If a change is required, it saves the original slot in `/data/vendor/param-logo/snapshot/` and verifies the updated image. Keep the backup before wiping data. From an authorized root shell, use `/vendor/bin/param.sh disable` to opt out or `/vendor/bin/param.sh restore` to restore the saved slot and disable future automatic writes.
 
 ## Build
 
@@ -32,7 +41,7 @@ The older `lineageos.dependencies` is retained for existing tooling.
   GPS keeps its service-local preload and receives GPS reset GPIO permissions.
 - Existing N8010/N8013 identity and Wi-Fi overlays are retained.
 
-## Partition layout and first validation
+## Partition layout
 
 **A prepared 2 GiB SYSTEM partition is required before installing this ROM.**
 For the separate partitioning step, see
@@ -50,7 +59,9 @@ from the current N8000 CACHE layout. The ROM does not repartition the device.
 Verify the actual target partition layout and compatible recovery before flashing.
 N8013 is included in the shared ROM aliases. Check the actual partition layout on either model; the physical test unit was N8010.
 
-The current candidate passed ZIP/payload integrity, merged VINTF compatibility,
+## November 22 validation archive
+
+The November 22 candidate passed ZIP/payload integrity, merged VINTF compatibility,
 Wi-Fi-only package checks and packed-kernel/config verification. It contains an
 Enforcing boot configuration, HEVC-off codec configuration and the original dock
 keyboard driver; failed experimental keyboard changes are excluded.
@@ -91,7 +102,7 @@ The manager is optional and linked separately; it is not bundled or uploaded wit
 
 N8010 manager recognition, normal-app root grant and grant persistence have not yet been tested. N8000 results do not validate these on N8010.
 
-## OTA installer correction
+## November 22 OTA installer correction
 
 The final package retains exactly the installed firmware images and incremental
 `1795348601`. Only the OTA backup script was corrected, then the package was
@@ -102,8 +113,6 @@ passed clean installation and two TWRP installations of this same Vanilla ROM
 on GT-N8010. The microG payload and checked permissions persisted in both
 cycles. GT-N8013, cross-version updates and Minimal-GApps remain untested.
 
-**Recommended add-on for daily use: [microG with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1).** This is the variant
-validated above. The [microG with the original Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-r7) is experimental and its runtime test
-coverage is limited to GT-N8000.
+## Installing microG
 
-**Fresh installation with legacy TWRP.** Boot Vanilla fully once after a clean flash or factory reset, then return to TWRP to install one Google-services add-on. Some recovery builds omit the crypto property, so Phonesky r7 checks Android's readable package state before proceeding. An N8010 community test succeeded with this first-boot sequence. The same-session installation workflow and Minimal-GApps on this model still require separate testing.
+For a fresh installation, boot Vanilla fully once, then return to TWRP to install one compatible add-on. Check the [combined Exynos4 installer releases](https://github.com/html6405/exynos4-microg-installer/releases) for model and ROM support, free space and update instructions. Companion and the original Play Store are separate choices. The December 25 upgrade test covers the existing Play Store installation on one GT-N8010.
