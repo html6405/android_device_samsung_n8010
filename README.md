@@ -79,6 +79,10 @@ LineageOS 21 TWRP backup; candidate installation does not authorize deleting it.
 
 Copyright (C) 2012 The CyanogenMod Project. Licensed under Apache-2.0.
 
+## Optional app stores
+
+For new LineageOS 23.2 builds, Aurora Store is installed separately. Download [Aurora Store from F-Droid](https://f-droid.org/packages/com.aurora.store/) if you want to use it on Vanilla or with microG Companion. If you prefer the original Google Play Store, use the matching [Exynos4 microG add-on](https://github.com/html6405/exynos4-microg-installer/releases) listed for your device and ROM.
+
 ## Optional KernelSU Manager
 
 KernelSU support is included in the kernel.
