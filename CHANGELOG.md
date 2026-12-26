@@ -1,5 +1,16 @@
 # GT-N8010 / GT-N8013 changelog
 
+## 2026-12-08 — Widevine, PARAM and volume feedback
+
+Build `1796726045`. GT-N8010 physical validation, with GT-N8013 supported by the same OTA metadata.
+
+- Add Widevine version compatibility. Joyn playback passed on the preceding ROM with the same framework patch.
+- Disable volume-dialog haptics in the shared N80xx overlay. Confirmed on the N8010.
+- Check and update the model-specific PARAM logo slot after boot. Preserve a verified original backup and support restore and opt-out. The stock-to-Ex4 write and subsequent matching-logo boot passed under Enforcing.
+- Exact release ZIP verified in TWRP and Android booted Enforcing with an empty crash buffer.
+
+[ROM and SHA-256 checksum](https://github.com/html6405/android_device_samsung_n8010/releases/tag/lineage-23.2-20261208)
+
 ## 2026-12-05 — Ex4 boot splash and MediaCodec preview
 
 Build `1796462691`. The shared recovery ZIP lists both GT-N8010 and GT-N8013. Physical testing used GT-N8010.
